@@ -2,13 +2,17 @@
 
 Three portfolio-safe n8n workflows coordinate an article pipeline across a master spreadsheet, destination editorial calendars, a writer log, and Trello. This is a generic adaptation of a private working process. It does **not** write articles or publish them to a website.
 
+**Desarrollado por Raúl de Alba para la operación de ISEB.**
+
+Read the [editorial operations case study](docs/case-study.md) for the process diagram, a fictional article walkthrough, and the evidence and limits behind this portfolio project.
+
 ## Workflow sequence
 
 | Workflow | Purpose |
 | --- | --- |
 | `workflows/prepare-and-sync-articles.json` | Finds rows marked `Ready to assign`, assigns stable article IDs, and syncs the agency or direct calendar and writer log. |
 | `workflows/assign-articles-to-trello.json` | Creates or recovers a Trello card only after the calendar and writer log are marked `Synced`; records the card ID in the master sheet. |
-| `workflows/close-published-articles.json` | When an editor marks a master row `Published` and supplies a URL and publication date, updates the destination calendar and writer log, then moves its Trello card to Published. |
+| `workflows/close-published-articles.json` | When an editor marks a master row `Published` and supplies a URL and publication date, moves its linked Trello card to Published and updates the destination calendar and writer log where synchronization is pending. |
 
 All three exports have manual triggers. Their weekly schedules are disabled until you activate each imported workflow. The sample schedules run on Tuesdays at 10:10, 10:15, and 10:20 **UTC** respectively; adjust the time zone and times for your environment. Run them in order, allowing each run to finish before the next starts.
 
@@ -32,7 +36,7 @@ The preparation workflow updates a master row by its `topic` before the article 
 
 ## Privacy and limits
 
-- No client domains, real spreadsheet IDs, Trello board/list/member IDs, private credentials, execution history, or staff names are included.
+- No client domains, real spreadsheet IDs, Trello board/list/member IDs, private credentials, execution history, or private staff records are included.
 - The examples are fictional and must not be interpreted as measured performance or completed client work.
 - The exports are structurally checked and the key code paths were exercised with synthetic rows. Google Sheets and Trello integrations have not been run live with this public configuration.
 - Keep real account rows, editorial calendars, payment details, credentials, and article content out of the repository.
