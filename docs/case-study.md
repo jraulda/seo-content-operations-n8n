@@ -1,6 +1,6 @@
 # Case study: coordinating an SEO editorial pipeline
 
-**Desarrollado por Raúl de Alba para la operación de ISEB.**
+**Developed by Raúl de Alba for ISEB’s operations.**
 
 This project adapts an internal editorial coordination process into three generic n8n workflows. It demonstrates how article records can move between Google Sheets and Trello while editors retain responsibility for content, review and publication.
 
