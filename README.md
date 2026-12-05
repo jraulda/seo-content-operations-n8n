@@ -2,7 +2,7 @@
 
 Three portfolio-safe n8n workflows coordinate an article pipeline across a master spreadsheet, destination editorial calendars, a writer log, and Trello. This is a generic adaptation of a private working process. It does **not** write articles or publish them to a website.
 
-**Desarrollado por Raúl de Alba para la operación de ISEB.**
+**Developed by Raúl de Alba for ISEB’s operations.**
 
 Read the [editorial operations case study](docs/case-study.md) for the process diagram, a fictional article walkthrough, and the evidence and limits behind this portfolio project.
 
