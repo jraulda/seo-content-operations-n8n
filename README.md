@@ -1,18 +1,20 @@
-# SEO Content Operations with n8n and Trello
+# SEO content operations with n8n, Google Sheets and Trello
 
-Three portfolio-safe n8n workflows coordinate an article pipeline across a master spreadsheet, destination editorial calendars, a writer log, and Trello. This is a generic adaptation of a private working process. It does **not** write articles or publish them to a website.
+An editor marks an article ready to assign in Google Sheets. Three workflows keep the editorial calendar, writer log and Trello card in sync from assignment through publication. The editorial team handles writing, review and publication.
 
-**Developed by Raúl de Alba for ISEB’s operations.**
+[Follow one article](docs/case-study.md) · [Inspect the sample rows](examples/article-control.json) · [Set up the workflows](#import-and-configure)
 
-Read the [editorial operations case study](docs/case-study.md) for the process diagram, a fictional article walkthrough, and the evidence and limits behind this portfolio project.
+**Developed by [Raúl de Alba](https://github.com/jraulda) for ISEB’s operations.**
+
+**Try the handoff.** In the fictional example, the buying guide starts with both sync fields set to `Pending`. Check that the Trello card waits until both fields read `Synced`. To close the assignment, the editor records `Published`, the article URL and the publication date in the master sheet.
 
 ## Workflow sequence
 
 | Workflow | Purpose |
 | --- | --- |
-| `workflows/prepare-and-sync-articles.json` | Finds rows marked `Ready to assign`, assigns stable article IDs, and syncs the agency or direct calendar and writer log. |
-| `workflows/assign-articles-to-trello.json` | Creates or recovers a Trello card only after the calendar and writer log are marked `Synced`; records the card ID in the master sheet. |
-| `workflows/close-published-articles.json` | When an editor marks a master row `Published` and supplies a URL and publication date, moves its linked Trello card to Published and updates the destination calendar and writer log where synchronization is pending. |
+| [`prepare-and-sync-articles.json`](workflows/prepare-and-sync-articles.json) | Finds rows marked `Ready to assign`, assigns stable article IDs, and syncs the agency or direct calendar and writer log. |
+| [`assign-articles-to-trello.json`](workflows/assign-articles-to-trello.json) | Creates or recovers a Trello card only after the calendar and writer log are marked `Synced`; records the card ID in the master sheet. |
+| [`close-published-articles.json`](workflows/close-published-articles.json) | When an editor marks a master row `Published` and supplies a URL and publication date, moves its linked Trello card to Published and updates the destination calendar and writer log where synchronization is pending. |
 
 All three exports have manual triggers. Their weekly schedules are disabled until you activate each imported workflow. The sample schedules run on Tuesdays at 10:10, 10:15, and 10:20 **UTC** respectively; adjust the time zone and times for your environment. Run them in order, allowing each run to finish before the next starts.
 
@@ -40,3 +42,7 @@ The preparation workflow updates a master row by its `topic` before the article 
 - The examples are fictional and must not be interpreted as measured performance or completed client work.
 - The exports are structurally checked and the key code paths were exercised with synthetic rows. Google Sheets and Trello integrations have not been run live with this public configuration.
 - Keep real account rows, editorial calendars, payment details, credentials, and article content out of the repository.
+
+## More n8n projects by Raúl de Alba
+
+[SEO and AI visibility reporting](https://github.com/jraulda/seo-geo-automation-n8n) · [SEO outreach](https://github.com/jraulda/seo-outreach-automation-n8n) · [Candidate screening](https://github.com/jraulda/agentic-candidate-screening-n8n)
